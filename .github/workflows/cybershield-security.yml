@@ -138,24 +138,15 @@ jobs:
       - uses: actions/checkout@v4
       - run: mkdir -p reports
       - name: Trivy file system (dependencies, secrets, Dockerfile misconfiguration)
-        uses: aquasecurity/trivy-action@0.28.0
-        with:
-          scan-type: fs
-          scan-ref: .
-          scanners: vuln,secret,misconfig
-          format: json
-          output: reports/trivy-fs.json
-          exit-code: "0"
+        run: |
+          docker run --rm -v "$PWD:/src" -w /src aquasec/trivy:0.77.0 fs --scanners vuln,secret,misconfig \
+            --format json --output reports/trivy-fs.json --exit-code 0 .
       - name: Build the image
         run: docker build -t app:scan .
       - name: Trivy image (OS and libraries in the image)
-        uses: aquasecurity/trivy-action@0.28.0
-        with:
-          scan-type: image
-          image-ref: app:scan
-          format: json
-          output: reports/trivy-image.json
-          exit-code: "0"
+        run: |
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v "$PWD/reports:/reports" aquasec/trivy:0.77.0 \
+            image --format json --output /reports/trivy-image.json --exit-code 0 app:scan
       - uses: actions/upload-artifact@v4
         if: always()
         with:
