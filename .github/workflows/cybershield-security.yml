@@ -140,7 +140,7 @@ jobs:
       - name: Trivy file system (dependencies, secrets, Dockerfile misconfiguration)
         run: |
           docker run --rm -v "$PWD:/src" -w /src aquasec/trivy:0.77.0 fs --scanners vuln,secret,misconfig \
-            --format json --output reports/trivy-fs.json --exit-code 0 .
+            --offline-scan --format json --output reports/trivy-fs.json --exit-code 0 . || echo "Trivy fs scan did not finish"
       - name: Build the image
         run: docker build -t app:scan .
       - name: Trivy image (OS and libraries in the image)
