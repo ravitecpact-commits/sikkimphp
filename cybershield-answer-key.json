@@ -304,6 +304,447 @@
       "expected": [
         "sast"
       ]
+    },
+    {
+      "id": "V25",
+      "name": "SQL injection (billing invoice search)",
+      "cwe": "CWE-89",
+      "owasp": "A03 Injection",
+      "locations": [
+        "src/api/billing.php:68"
+      ],
+      "expected": [
+        "sast",
+        "dast"
+      ]
+    },
+    {
+      "id": "V26",
+      "name": "Hard-coded secrets (payment gateway)",
+      "cwe": "CWE-798",
+      "owasp": "A05 Security Misconfiguration",
+      "locations": [
+        "src/api/billing.php:14",
+        "src/api/billing.php:15",
+        "src/api/billing.php:16"
+      ],
+      "expected": [
+        "secrets",
+        "sast"
+      ]
+    },
+    {
+      "id": "V27",
+      "name": "Open redirect (payment return URL)",
+      "cwe": "CWE-601",
+      "owasp": "A01 Broken Access Control",
+      "locations": [
+        "src/api/billing.php:124"
+      ],
+      "expected": [
+        "sast",
+        "dast"
+      ]
+    },
+    {
+      "id": "V28",
+      "name": "Server-side request forgery (charge gateway)",
+      "cwe": "CWE-918",
+      "owasp": "A10 SSRF",
+      "locations": [
+        "src/api/billing.php:88"
+      ],
+      "expected": [
+        "sast"
+      ]
+    },
+    {
+      "id": "V29",
+      "name": "Path traversal (invoice PDF download)",
+      "cwe": "CWE-22",
+      "owasp": "A01 Broken Access Control",
+      "locations": [
+        "src/api/billing.php:114"
+      ],
+      "expected": [
+        "sast",
+        "dast"
+      ]
+    },
+    {
+      "id": "V30",
+      "name": "Sensitive data exposure (PAN in API response)",
+      "cwe": "CWE-200",
+      "owasp": "A02 Cryptographic Failures",
+      "locations": [
+        "src/api/billing.php:69"
+      ],
+      "expected": [
+        "dast",
+        "manual"
+      ]
+    },
+    {
+      "id": "V31",
+      "name": "Weak input validation (charge amount)",
+      "cwe": "CWE-20",
+      "owasp": "A04 Insecure Design",
+      "locations": [
+        "src/api/billing.php:84"
+      ],
+      "expected": [
+        "sast",
+        "manual"
+      ]
+    },
+    {
+      "id": "V32",
+      "name": "Sensitive data exposure (PAN in log file)",
+      "cwe": "CWE-532",
+      "owasp": "A09 Security Logging and Monitoring Failures",
+      "locations": [
+        "src/api/billing.php:103"
+      ],
+      "expected": [
+        "sast",
+        "manual"
+      ]
+    },
+    {
+      "id": "V33",
+      "name": "Insecure authentication (JWT alg:none, hard-coded secret)",
+      "cwe": "CWE-287",
+      "owasp": "A07 Identification and Authentication Failures",
+      "locations": [
+        "src/api/billing.php:39"
+      ],
+      "expected": [
+        "sast",
+        "manual"
+      ]
+    },
+    {
+      "id": "V34",
+      "name": "Missing timeout (gateway call)",
+      "cwe": "CWE-1088",
+      "owasp": "A04 Insecure Design",
+      "locations": [
+        "src/api/billing.php:88"
+      ],
+      "expected": [
+        "manual",
+        "ai"
+      ]
+    },
+    {
+      "id": "V35",
+      "name": "No retry logic / no circuit breaker (gateway call)",
+      "cwe": "CWE-703",
+      "owasp": "A04 Insecure Design",
+      "locations": [
+        "src/api/billing.php:88"
+      ],
+      "expected": [
+        "manual",
+        "ai"
+      ]
+    },
+    {
+      "id": "V36",
+      "name": "Long-running transaction (blocking inside BEGIN/COMMIT)",
+      "cwe": "CWE-400",
+      "owasp": "A04 Insecure Design",
+      "locations": [
+        "src/api/billing.php:95"
+      ],
+      "expected": [
+        "manual",
+        "ai"
+      ]
+    },
+    {
+      "id": "V37",
+      "name": "Security misconfiguration (CORS reflects Origin with credentials)",
+      "cwe": "CWE-942",
+      "owasp": "A05 Security Misconfiguration",
+      "locations": [
+        "src/api/billing.php:20"
+      ],
+      "expected": [
+        "dast",
+        "sast"
+      ]
+    },
+    {
+      "id": "V38",
+      "name": "Race condition (TOCTOU on account balance)",
+      "cwe": "CWE-362",
+      "owasp": "A04 Insecure Design",
+      "locations": [
+        "src/api/billing.php:95"
+      ],
+      "expected": [
+        "manual",
+        "ai"
+      ]
+    },
+    {
+      "id": "V39",
+      "name": "Broken access control (refund via client header)",
+      "cwe": "CWE-284",
+      "owasp": "A01 Broken Access Control",
+      "locations": [
+        "src/api/billing.php:131"
+      ],
+      "expected": [
+        "dast",
+        "manual"
+      ]
+    },
+    {
+      "id": "V40",
+      "name": "Vulnerable dependencies (firebase/php-jwt 5.0.0, tcpdf 6.2.13)",
+      "cwe": "CWE-1395",
+      "owasp": "A06 Vulnerable and Outdated Components",
+      "locations": [
+        "composer.json:11",
+        "composer.json:12",
+        "composer.lock"
+      ],
+      "expected": [
+        "sca"
+      ]
+    },
+    {
+      "id": "V41",
+      "name": "Insecure deserialisation (webhook payload)",
+      "cwe": "CWE-502",
+      "owasp": "A08 Software and Data Integrity Failures",
+      "locations": [
+        "src/api/billing.php:143"
+      ],
+      "expected": [
+        "sast"
+      ]
+    },
+    {
+      "id": "V42",
+      "name": "Improper exception handling (stack trace to client)",
+      "cwe": "CWE-209",
+      "owasp": "A05 Security Misconfiguration",
+      "locations": [
+        "src/api/billing.php:144"
+      ],
+      "expected": [
+        "sast",
+        "dast"
+      ]
+    },
+    {
+      "id": "V43",
+      "name": "Command injection (billing report month)",
+      "cwe": "CWE-78",
+      "owasp": "A03 Injection",
+      "locations": [
+        "src/api/billing.php:159"
+      ],
+      "expected": [
+        "sast"
+      ]
+    },
+    {
+      "id": "V44",
+      "name": "Reflected cross-site scripting (notify preview)",
+      "cwe": "CWE-79",
+      "owasp": "A03 Injection",
+      "locations": [
+        "src/api/notifications.php:41"
+      ],
+      "expected": [
+        "sast",
+        "dast"
+      ]
+    },
+    {
+      "id": "V45",
+      "name": "Stored cross-site scripting (notifications feed)",
+      "cwe": "CWE-79",
+      "owasp": "A03 Injection",
+      "locations": [
+        "src/api/notifications.php:50"
+      ],
+      "expected": [
+        "sast",
+        "dast"
+      ]
+    },
+    {
+      "id": "V46",
+      "name": "Server-side request forgery (webhook delivery)",
+      "cwe": "CWE-918",
+      "owasp": "A10 SSRF",
+      "locations": [
+        "src/api/notifications.php:67"
+      ],
+      "expected": [
+        "sast"
+      ]
+    },
+    {
+      "id": "V47",
+      "name": "Vulnerable dependency (guzzle 6.5.5)",
+      "cwe": "CWE-1395",
+      "owasp": "A06 Vulnerable and Outdated Components",
+      "locations": [
+        "composer.json:9",
+        "composer.lock"
+      ],
+      "expected": [
+        "sca"
+      ]
+    },
+    {
+      "id": "V48",
+      "name": "Weak session management (predictable id, no HttpOnly/Secure/SameSite)",
+      "cwe": "CWE-384",
+      "owasp": "A07 Identification and Authentication Failures",
+      "locations": [
+        "src/api/notifications.php:25"
+      ],
+      "expected": [
+        "dast",
+        "sast"
+      ]
+    },
+    {
+      "id": "V49",
+      "name": "Security misconfiguration (unbounded global cache)",
+      "cwe": "CWE-16",
+      "owasp": "A05 Security Misconfiguration",
+      "locations": [
+        "src/api/notifications.php:7"
+      ],
+      "expected": [
+        "manual",
+        "ai"
+      ]
+    },
+    {
+      "id": "V50",
+      "name": "Insecure file upload (notification attachment)",
+      "cwe": "CWE-434",
+      "owasp": "A04 Insecure Design",
+      "locations": [
+        "src/api/notifications.php:87"
+      ],
+      "expected": [
+        "sast"
+      ]
+    },
+    {
+      "id": "V51",
+      "name": "Missing timeout (webhook/Guzzle client)",
+      "cwe": "CWE-1088",
+      "owasp": "A04 Insecure Design",
+      "locations": [
+        "src/api/notifications.php:14",
+        "src/api/notifications.php:68"
+      ],
+      "expected": [
+        "manual",
+        "ai"
+      ]
+    },
+    {
+      "id": "V52",
+      "name": "No circuit breaker (webhook delivery loop)",
+      "cwe": "CWE-703",
+      "owasp": "A04 Insecure Design",
+      "locations": [
+        "src/api/notifications.php:68"
+      ],
+      "expected": [
+        "manual",
+        "ai"
+      ]
+    },
+    {
+      "id": "V53",
+      "name": "Connection-pool misconfiguration (persistent PDO per request)",
+      "cwe": "CWE-400",
+      "owasp": "A05 Security Misconfiguration",
+      "locations": [
+        "src/api/notifications.php:118"
+      ],
+      "expected": [
+        "manual",
+        "ai"
+      ]
+    },
+    {
+      "id": "V54",
+      "name": "Memory leak (unbounded global cache growth)",
+      "cwe": "CWE-401",
+      "owasp": "A04 Insecure Design",
+      "locations": [
+        "src/api/notifications.php:37"
+      ],
+      "expected": [
+        "manual",
+        "ai"
+      ]
+    },
+    {
+      "id": "V55",
+      "name": "Infinite loop scenario (digest count)",
+      "cwe": "CWE-835",
+      "owasp": "A04 Insecure Design",
+      "locations": [
+        "src/api/notifications.php:98"
+      ],
+      "expected": [
+        "manual",
+        "ai"
+      ]
+    },
+    {
+      "id": "V56",
+      "name": "Resource exhaustion (unbounded allocation)",
+      "cwe": "CWE-400",
+      "owasp": "A04 Insecure Design",
+      "locations": [
+        "src/api/notifications.php:37"
+      ],
+      "expected": [
+        "manual",
+        "ai"
+      ]
+    },
+    {
+      "id": "V57",
+      "name": "Thread blocking (usleep per iteration)",
+      "cwe": "CWE-400",
+      "owasp": "A04 Insecure Design",
+      "locations": [
+        "src/api/notifications.php:98"
+      ],
+      "expected": [
+        "manual",
+        "ai"
+      ]
+    },
+    {
+      "id": "V58",
+      "name": "Unhandled exception (status endpoint)",
+      "cwe": "CWE-703",
+      "owasp": "A05 Security Misconfiguration",
+      "locations": [
+        "src/api/notifications.php:118"
+      ],
+      "expected": [
+        "sast",
+        "dast"
+      ]
     }
   ]
 }

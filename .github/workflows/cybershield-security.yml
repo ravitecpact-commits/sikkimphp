@@ -193,3 +193,68 @@ jobs:
           name: cybershield-zap
           path: reports/zap.json
           if-no-files-found: ignore
+
+  resilience:
+    # Planted reliability anti-patterns (timeouts, retries, circuit breakers, leaks, races) that
+    # conventional SAST/DAST tools do not catch. Reported via tools/resilience_scan.py.
+    if: contains(inputs.scans || 'ai', 'ai') || contains(inputs.scans || 'sast', 'sast')
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run the resilience lint
+        run: |
+          mkdir -p reports
+          python3 tools/resilience_scan.py | tee reports/resilience.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cybershield-resilience
+          path: reports/
+          if-no-files-found: ignore
+
+  aggregate:
+    # Collects every scanner's artifact into a single CyberShield summary. Runs after all jobs.
+    if: always()
+    needs: [codeql, semgrep, sonarqube, dependency-check, trivy, gitleaks, zap, resilience]
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: all-reports
+          pattern: cybershield-*
+        continue-on-error: true
+      - name: Build the vulnerability summary
+        run: |
+          mkdir -p reports
+          python3 - <<'PY'
+          import json, os, glob
+          ak = json.load(open('cybershield-answer-key.json', encoding='utf-8'))
+          planted = ak['planted']
+          lines = ['# CyberShield scan summary', '', f'Planted vulnerabilities (answer key): {len(planted)}', '']
+          arts = sorted({os.path.basename(os.path.dirname(p)) for p in glob.glob('all-reports/*/*')})
+          lines.append('## Scanner artifacts collected')
+          lines += [f'- {a}' for a in arts] or ['- (none found)']
+          lines += ['', '## Expected categories', '']
+          cats = {}
+          for p in planted:
+              for d in p['expected']:
+                  cats.setdefault(d, 0)
+                  cats[d] += 1
+          for c, n in sorted(cats.items()):
+              lines.append(f'- {c}: {n} expected findings')
+          open('reports/cybershield-summary.md', 'w', encoding='utf-8').write('\n'.join(lines) + '\n')
+          json.dump({'planted': len(planted), 'artifacts': arts, 'expected_by_category': cats},
+                    open('reports/cybershield-summary.json', 'w', encoding='utf-8'), indent=2)
+          print('\n'.join(lines))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cybershield-summary
+          path: reports/

@@ -3,9 +3,15 @@
 // Every flaw is listed in VULNERABILITIES.md. Synthetic data only. Never deploy where people can reach it.
 require __DIR__ . '/../config/config.php';
 require __DIR__ . '/../src/db.php';
+require __DIR__ . '/../src/api/billing.php';
+require __DIR__ . '/../src/api/notifications.php';
 
 $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 $method = $_SERVER['REQUEST_METHOD'];
+
+// New Billing & Notification APIs (deliberately vulnerable; see VULNERABILITIES.md V25..V58).
+if (strpos($path, '/api/billing') === 0 && billing_route($path, $method, db())) { exit; }
+if (strpos($path, '/api/notify') === 0 && notif_route($path, $method, db())) { exit; }
 // V15 missing security headers: no CSP, HSTS, X-Frame-Options or X-Content-Type-Options; version disclosed
 header('X-Powered-By: PHP/' . PHP_VERSION);
 
@@ -14,7 +20,11 @@ function json($data) { header('Content-Type: application/json'); echo json_encod
 if ($path === '/' ) {
     echo '<h1>Sikkim grievance portal: deliberately vulnerable test application (PHP)</h1><p>Synthetic data. For CyberShield scanner testing only.</p>'
        . '<form action="/search"><input name="q"><button>Search</button></form><form action="/hello"><input name="name"><button>Greet</button></form>'
-       . '<a href="/redirect?next=/">Home</a> <a href="/api/grievance?id=1">Grievance 1</a> <a href="/grievances">All grievances</a>';
+       . '<a href="/redirect?next=/">Home</a> <a href="/api/grievance?id=1">Grievance 1</a> <a href="/grievances">All grievances</a>'
+       . '<hr><h2>APIs</h2>'
+       . '<a href="/api/billing/invoices?customer=citizen1">Billing: invoices</a> '
+       . '<a href="/api/notify">Notifications</a> '
+       . '<a href="/api/notify/preview?msg=hello">Notify preview</a>';
     exit;
 }
 

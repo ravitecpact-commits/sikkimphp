@@ -8,7 +8,9 @@
     "phpmailer/phpmailer": "5.2.18",
     "guzzlehttp/guzzle": "6.5.5",
     "twig/twig": "2.14.10",
-    "symfony/http-foundation": "5.4.0"
+    "symfony/http-foundation": "5.4.0",
+    "firebase/php-jwt": "5.0.0",
+    "tecnickcom/tcpdf": "6.2.13"
   },
   "config": {
     "platform": {
@@ -16,5 +18,5 @@
     },
     "sort-packages": true
   },
-  "_comment": "V16 vulnerable dependencies (known CVEs, kept on purpose): phpmailer 5.2.18, guzzle 6.5.5, twig 2.14.10, symfony/http-foundation 5.4.0"
+  "_comment": "V16 and V47 vulnerable dependencies (known CVEs, kept on purpose): phpmailer 5.2.18, guzzle 6.5.5, twig 2.14.10, symfony/http-foundation 5.4.0, firebase/php-jwt 5.0.0, tecnickcom/tcpdf 6.2.13"
 }
